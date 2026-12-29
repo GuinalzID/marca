@@ -1,0 +1,29 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./plus-jakarta-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --guinalz-azul: #1F67B0;
+  --guinalz-noite: #102944;
+  --guinalz-abobora: #FF7518;
+  --guinalz-sol: #FFCF40;
+  --guinalz-gelo: #EDF4FA;
+  --guinalz-ceu: #73B8FF;
+  --guinalz-branco: #FFFFFF;
+  --guinalz-fonte: "Plus Jakarta Sans", system-ui, sans-serif;
+  --guinalz-fundo: var(--guinalz-branco);
+  --guinalz-texto: var(--guinalz-noite);
+  --guinalz-link: var(--guinalz-azul);
+  --guinalz-acao: var(--guinalz-azul);
+  --guinalz-sobre-acao: var(--guinalz-branco);
+}
+[data-guinalz-tema="escuro"] {
+  --guinalz-fundo: var(--guinalz-noite);
+  --guinalz-texto: var(--guinalz-branco);
+  --guinalz-link: var(--guinalz-ceu);
+  --guinalz-acao: var(--guinalz-sol);
+  --guinalz-sobre-acao: var(--guinalz-noite);
+}

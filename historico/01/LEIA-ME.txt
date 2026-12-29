@@ -1,0 +1,40 @@
+GUINALZ  /  GUINALZID
+Identidade visual · Estudo 01
+
+O manual apresenta três propostas independentes. Cada pasta oferece todas as versões para a holding e o subsistema.
+
+A-Vertice   |   Plus Jakarta Sans, peso de base 710
+B-Orbita    |   DM Sans, peso de base 660
+C-Encontro  |   Manrope, peso de base 780
+
+COMO ESCOLHER A ARTE
+
+Abra a pasta svg para editar os vetores ou png para usar imagens transparentes. O símbolo isolado é comum a Guinalz e GuinalzID. O sufixo ID identifica o subsistema na assinatura. Os arquivos com “vertical” trazem o nome abaixo do símbolo. Os demais têm o nome à direita.
+
+• cor        para fundo branco
+• inversa    para azul-noite
+• branca     para fundo escuro ou azul
+• preta      para fundo claro em uma tinta
+• cinza      para reprodução com tons de cinza
+
+Exemplos
+svg/guinalz-cor.svg
+svg/guinalzid-inversa.svg
+svg/guinalzid-vertical-preta.svg
+png/simbolo-branca.png
+
+Os nomes estão convertidos em curvas. As assinaturas funcionam sem a fonte instalada. Evite redigitar o nome para reconstruir a assinatura, pois há ajustes de desenho e espaçamento.
+
+WEB E APLICATIVOS
+
+Em web estão a família variável WOFF2 para o alfabeto latino, sua licença OFL e guinalz.css. Mantenha o arquivo de fonte junto ao CSS. Use as propriedades --guinalz-fonte, --guinalz-fundo, --guinalz-texto, --guinalz-acao e --guinalz-sobre-acao. Use data-guinalz-tema="escuro" no contêiner para aplicar a paleta escura.
+
+Cada marca tem uma subpasta com favicon em SVG, PNG e ICO de 16 a 64 px. Use app-180.png para atalhos móveis e app-192.png ou app-512.png no manifesto do aplicativo. Para ícones mascarados, use os arquivos app com fundo até as bordas.
+
+3D
+
+Abra 3d/guinalz.glb em um programa compatível com glTF 2.0. Cada componente tem seu próprio material e pode receber outro acabamento. A frente aponta para +Z. A profundidade é de 0,16 unidade para uma altura nominal de 1. O arquivo vista.png mostra uma projeção ilustrativa. Na produção física, fixe as peças separadamente em um suporte comum.
+
+IMPRESSÃO
+
+As cores são especificadas em RGB. Para reprodução em papel, solicite prova no suporte final. Em uma tinta, use o vetor preto ou branco e defina a separação da tinta com a gráfica.

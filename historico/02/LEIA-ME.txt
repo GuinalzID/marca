@@ -1,0 +1,21 @@
+Guinalz e GuinalzID  /  Vértice
+Estudo 02  •  Integração de G e Z
+
+A é a proposta original, preservada como opção permanente. A1 a A4 são alternativas e mantêm a tipografia Plus Jakarta Sans e os ajustes da assinatura original.
+
+A    Vértice original
+A1   Traço contínuo
+A2   Duas cores
+A3   Z em negativo
+A4   Z superior
+
+As cinco pastas possuem a mesma organização.
+
+svg    Símbolo, assinatura horizontal e vertical em curvas
+png    Exportações transparentes para uso direto
+web    Fonte variável, licença, CSS, favicons e ícones de aplicativo
+3d     Modelo GLB e vista ilustrativa
+
+A versão cor é para fundo branco e a inversa para azul-noite. Preta e branca servem para reprodução em uma tinta. A versão cinza usa tons neutros. O Z da A3 deixa o fundo à mostra. Use uma área lisa para preservar a leitura.
+
+O manual original acompanha o estudo como referência de paleta e proporções. As propostas B e C do manual anterior pertencem à primeira rodada e não integram esta série.
