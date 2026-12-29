@@ -10,6 +10,8 @@ O manual original permanece íntegro. Na comparação das propostas, vale a colu
 
 ## Arquivos oficiais
 
+[Baixar o kit oficial da Vértice com o manual](Guinalz-Vertice-Oficial.zip)
+
 - Use [SVG em curvas](oficial/svg) para interfaces, diagramação e ampliação. Há assinaturas horizontais e verticais.
 - Use [PNG transparente](oficial/png) para imagens prontas, [GLB](oficial/3d) para relevo e [web](oficial/web) para atalhos, fonte e CSS. A fonte tem licença própria em [OFL](oficial/web/OFL.txt).
 - Use `cor` sobre branco e `inversa` sobre azul-noite. Para uma tinta, escolha `preta` ou `branca`. A opção `cinza` admite retícula.
@@ -26,3 +28,7 @@ Com o clone de marca ao lado do consumidor, entre na raiz Git do consumidor. Par
 - [Estudo 02](historico/02) conserva as quatro variações GZ, as pranchas e o suplemento. A Vértice original também está no pacote daquela rodada.
 
 Uma proposta só substitui a identidade oficial mediante decisão explícita. Preserve a versão anterior e o manual aplicável antes da troca.
+
+## Marca em estudo
+
+[Compasso](propostas/compasso) é a proposta de identidade para o gestor de assinaturas. O [kit da proposta](propostas/Compasso.zip) inclui aplicações claras e escuras, versões em uma tinta, ícones e um modelo em relevo. O nome e a identidade aguardam decisão.

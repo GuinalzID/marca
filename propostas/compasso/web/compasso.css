@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('./fraunces.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --compasso-ameixa: #501E34;
+  --compasso-telha: #9D3926;
+  --compasso-marfim: #F8F5EE;
+  --compasso-fundo-escuro: #241921;
+  --compasso-creme: #FFF2E4;
+  --compasso-pessego: #FFA78C;
+  --compasso-assinatura: 'Fraunces', Georgia, serif;
+}
