@@ -1,4 +1,10 @@
-# Guinalz e GuinalzID
+# Guinalz, GuinalzID e Compasso
+
+[Central de marcas](https://marca.guinalz.com/) · [Guinalz](https://marca.guinalz.com/guinalz/) · [GuinalzID](https://marca.guinalz.com/guinalzid/) · [Compasso](https://marca.guinalz.com/compasso/)
+
+O GitHub Pages publica apenas o catálogo gerado por `python site/gerar.py` em `_site`. Cada marca tem um manual HTML, uma edição PDF, downloads individuais e um ZIP próprio. As edições públicas da Vértice recortam as regras aprovadas para cada nome. O estudo original e as alternativas continuam no repositório. Para outra marca, acrescente o catálogo, o manual e os ativos oficiais e valide os links e kits em uma geração limpa.
+
+## Vértice
 
 ![Guinalz](oficial/svg/guinalz-cor.svg)
 
@@ -18,7 +24,7 @@ O manual original permanece íntegro. Na comparação das propostas, vale a colu
 
 ## Consumo nos projetos
 
-A fonte de verdade é [GuinalzID/marca](https://github.com/GuinalzID/marca). Use exclusivamente `oficial/` para Guinalz e GuinalzID. Cada projeto guarda os recursos necessários junto ao código e registra o commit de origem em `marca.json`. Os builds e os navegadores funcionam sem credenciais do repositório privado.
+A fonte de verdade é [GuinalzID/marca](https://github.com/GuinalzID/marca). Use exclusivamente `oficial/` para Guinalz e GuinalzID. Cada projeto guarda os recursos necessários junto ao código e registra o commit de origem em `marca.json`. Os builds e os navegadores funcionam sem credenciais do repositório.
 
 Com o clone de marca ao lado do consumidor, entre na raiz Git do consumidor. Para conferir a versão fixada, execute `node ../marca/consumir.mjs`. Para adotar uma revisão aprovada, atualize o clone da marca, confira o commit e execute `node ../marca/consumir.mjs --adotar`. Revise a alteração e versione o manifesto e os arquivos juntos. A verificação aponta divergências sem reescrever arquivos.
 
