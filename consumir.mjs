@@ -17,14 +17,14 @@ function projeto(cwd) {
 }
 const repo = projeto(destino);
 if (projeto(fonte) !== 'marca' ||
-    !['conta', 'assinaturas', 'ServiceProvider', 'RCF-transversal', 'mirroring-from-free-to-paid'].includes(repo))
+    !['id', 'conta', 'assinaturas', 'ServiceProvider', 'RCF-transversal', 'mirroring-from-free-to-paid'].includes(repo))
   throw Error('Confira os projetos de origem e destino');
 const adotar = process.argv[2] === '--adotar';
 if (process.argv.length !== (adotar ? 3 : 2)) throw Error('Use apenas --adotar ou nenhum argumento');
 const lock = 'marca.json';
 const commit = adotar ? git(fonte, 'rev-parse', 'HEAD').trim() : JSON.parse(readFileSync(lock)).commit;
 if (!/^[0-9a-f]{40}$/.test(commit)) throw Error('Commit de marca inválido');
-const pasta = repo === 'assinaturas' ? 'src/site/public/guinalz' : 'guinalz';
+const pasta = repo === 'assinaturas' ? 'src/site/public/guinalz' : repo === 'id' ? 'public/guinalz' : 'guinalz';
 const arquivos = new Map();
 const itens = ['simbolo-cor', 'guinalzid-cor', 'guinalzid-inversa'];
 if (repo === 'assinaturas') itens.push('guinalz-cor', 'guinalz-inversa');
@@ -32,6 +32,21 @@ function ler(nome) {
   return git(fonte, 'show', commit + ':oficial/svg/' + nome + '.svg');
 }
 for (const nome of itens) arquivos.set(pasta + '/' + nome + '.svg', ler(nome));
+// Revisões anteriores à oficialização continuam verificáveis sem acrescentar arquivos.
+const compasso = ['id', 'assinaturas'].includes(repo) &&
+  git(fonte, 'ls-tree', '--name-only', commit, 'oficial/compasso').trim() !== '';
+if (compasso) {
+  const base = repo === 'assinaturas' ? 'src/site/public' : 'public';
+  const recurso = nome => git(fonte, 'show', commit + ':oficial/compasso/' + nome);
+  for (const nome of ['compasso-cor', 'compasso-inversa', 'simbolo-cor', 'simbolo-inversa']) {
+    arquivos.set(base + '/compasso/' + nome + '.svg', recurso('svg/' + nome + '.svg'));
+  }
+  if (repo === 'assinaturas') {
+    arquivos.set(base + '/marca.svg', recurso('web/favicon.svg'));
+    arquivos.set('src/ui/paleta.css', recurso('web/paleta.css').replaceAll('\r\n', '\n'));
+  }
+}
+if (repo === 'id') arquivos.set('public/guinalz/favicon.svg', git(fonte, 'show', commit + ':oficial/web/guinalzid/favicon.svg'));
 const aviso = '// Gerado de GuinalzID/marca · veja marca.json\n';
 if (repo === 'conta') {
   const arte = ler('guinalzid-cor').replace(/width="[^"]+" height="[^"]+"/, 'width="168" height="36"');

@@ -29,6 +29,10 @@ Com o clone de marca ao lado do consumidor, entre na raiz Git do consumidor. Par
 
 Uma proposta só substitui a identidade oficial mediante decisão explícita. Preserve a versão anterior e o manual aplicável antes da troca.
 
-## Marca em estudo
+## Compasso · Gestor de assinaturas
 
-[Compasso](propostas/compasso) é a proposta de identidade para o gestor de assinaturas. O [kit da proposta](propostas/Compasso.zip) inclui aplicações claras e escuras, versões em uma tinta, ícones e um modelo em relevo. O nome e a identidade aguardam decisão.
+[Compasso](oficial/compasso) usa a paleta oficial 01. Os arcos são azuis e o ponto é abóbora. O botão é azul no tema claro e azul-céu no tema escuro.
+
+[Manual oficial](oficial/compasso/Compasso.pdf) · [Kit completo](Compasso-Oficial.zip) · [Estudo original e quatro opções de cor](historico/compasso/compasso)
+
+O gestor consome os arquivos de `oficial/compasso/` com o mesmo comando de adoção. O aplicativo principal recebe apenas ativos públicos de interface para servir localmente. Os arquivos de estudo não são dependências de produção.
