@@ -1,5 +1,15 @@
 # Compasso
 
+## Estudo 02 · Cor
+
+![Quatro alternativas sem vinho ou marrom](paletas/Paletas.png)
+
+[Comparar na interface](paletas/Interface.png) · [Consultar as cores e os vetores](paletas) · [Baixar as quatro opções](Compasso-Paletas.zip)
+
+O símbolo e a tipografia permanecem iguais. As cores estão em avaliação. A primeira proposta fica abaixo como referência histórica.
+
+## Estudo 01 · Histórico
+
 ![Assinatura Compasso](svg/compasso-cor.svg)
 
 **Proposta para o gestor de assinaturas da Guinalz.** A aprovação da Vértice A diz respeito à holding e ao GuinalzID. Este estudo mantém o nome de trabalho, os arcos e a paleta da [experiência do gestor](https://github.com/GuinalzID/assinaturas/blob/dev/_RCF/experiencia.md). O nome comercial continua provisório.

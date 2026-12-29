@@ -1,0 +1,17 @@
+:root {
+  --compasso-arcos: #203994;
+  --compasso-ponto: #FFCB20;
+  --compasso-texto: #172864;
+  --compasso-fundo: #F0F3FF;
+  --compasso-acao: #203994;
+  --compasso-sobre-acao: #FFFFFF;
+}
+
+[data-tema="escuro"] {
+  --compasso-arcos: #FFCB20;
+  --compasso-ponto: #FFFFFF;
+  --compasso-texto: #FFFFFF;
+  --compasso-fundo: #122257;
+  --compasso-acao: #FFCB20;
+  --compasso-sobre-acao: #122257;
+}
