@@ -1,3 +1,4 @@
 _site/
 .validacao/
 __pycache__/
+site/node_modules/

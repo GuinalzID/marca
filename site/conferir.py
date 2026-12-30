@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from catalogo import assets, origin, versions
+from catalogo import assets, origin, prepare, versions, widths
 from gerar import brands
 
 root = Path('_site').resolve()
@@ -16,6 +16,7 @@ class Links(HTMLParser):
         self.page = page
         self.canonical = canonical
         self.urls = set()
+        self.copies = []
         self.canonicals = []
         self.feed(page.read_text(encoding='utf-8'))
         self.close()
@@ -23,7 +24,9 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag not in ('a','link','img'):
+        if tag=='button' and 'data-url' in attrs:
+            self.copies.append(attrs['data-url'])
+        if tag not in ('a','link','img','script'):
             return
         href = attrs.get('href') or attrs['src']
         if attrs.get('rel') == 'canonical':
@@ -47,34 +50,52 @@ def check(key, name, releases):
     index = json.loads((folder/'versoes.json').read_text(encoding='utf-8'))
     assert index['latest'] == f'v{max(releases)}'
     assert set(index['versoes']) == {f'v{n}' for n in releases}
-    for number, commit in releases.items():
+    for number, commit in sorted(releases.items(),reverse=True):
         version = f'v{number}'
         base = f'/{key}/{version}/'
         path = folder/version
         links = Links(path/'index.html', base)
         files = assets(key,name,commit)
+        if number==max(releases):
+            assert files == assets(key,name,None), f'Confira a versão publicada de {key}'
+        names,groups = prepare(files)
+        if number==max(releases):
+            latest=names
         info = index['versoes'][version]
         assert info['base'] == origin+base
-        assert info['arquivos'] == sorted([*files,'kit.zip'])
-        assert {p.name for p in path.iterdir()} == set(files) | {'index.html','kit.zip'}
+        assert info['arquivos'] == sorted(names.values())
+        assert all(base+slug in links.urls for slug in names.values())
+        expected = [origin+base+slug for slug in names.values()]
+        expected += [f'{origin}/{key}/latest/{latest[f]}' for f in names if f in latest]
+        assert sorted(links.copies)==sorted(expected), key
+        for stem,sizes in groups.items():
+            required = (16,24,32,48,64) if stem=='favicon' else widths
+            assert set(required) <= {w for w,h in sizes},stem
+            for size,pair in sizes.items():
+                assert set(pair)=={'png','webp'}
+                for identifier in pair.values():
+                    assert f'{size[0]}x{size[1]}' in names[identifier]
         with ZipFile(path/'kit.zip') as z:
             assert not z.testzip()
             assert sorted(z.namelist()) == sorted(name+'/'+rel for rel,_ in files.values())
-            for slug, (rel, data) in files.items():
-                assert (path/slug).read_bytes() == data == z.read(name+'/'+rel), slug
-        for ext in ('png','svg'):
-            for shape in ('simbolo','horizontal','vertical','avatar'):
-                for tone in ('cor','inversa','cinza','preta','branca'):
-                    assert f'{base}{shape}-{tone}.{ext}' in links.urls
+            for filename, (rel, data) in files.items():
+                assert (path/names[filename]).read_bytes() == data == z.read(name+'/'+rel), filename
+        published = set(names.values()) | {'index.html'}
+        for identifier, canonical in names.items():
+            if '@' not in identifier and identifier.endswith(('.svg','.png')):
+                published.add(identifier)
+                assert (path/identifier).samefile(path/canonical)
+        assert {p.name for p in path.iterdir()}==published
         if number == max(releases):
-            assert files == assets(key,name,None), f'Confira a versão publicada de {key}'
-            aliases = {slug:rel for slug,(rel,_) in files.items()}
-            aliases.update({'index.html':'index.html', 'kit.zip':name+'-Oficial.zip'})
-            assert {p.name for p in (folder/'latest').iterdir()} == set(aliases)
-            for slug,legacy in aliases.items():
-                assert (path/slug).samefile(folder/'latest'/slug), slug
-                assert (path/slug).samefile(folder/legacy), legacy
-        print(key, version, len(files), 'arquivos + kit')
+            assert {p.name for p in (folder/'latest').iterdir()}==published
+            for file in published:
+                assert (path/file).samefile(folder/'latest'/file),file
+            for filename,(rel,_) in files.items():
+                if '@' not in filename:
+                    assert (path/names[filename]).samefile(folder/rel)
+            assert (path/'kit.zip').samefile(folder/(name+'-Oficial.zip'))
+            assert (path/'index.html').samefile(folder/'index.html')
+        print(key,version,len(files),'arquivos + kit')
 
 
 if __name__ == '__main__':

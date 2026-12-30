@@ -16,6 +16,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: site
       - run: python3 site/test_versoes.py
       - run: python3 site/gerar.py && python3 site/conferir.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

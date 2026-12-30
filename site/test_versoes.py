@@ -5,11 +5,22 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from catalogo import assets, initial
+from catalogo import assets, initial, slug
 from gerar import brands, build
 
 
 class Publication(unittest.TestCase):
+    def test_slugs(self):
+        self.assertEqual(slug('horizontal-cor.svg'), 'logotipo-horizontal-original.svg')
+        self.assertEqual(slug('simbolo-branca.svg'), 'logomarca-bitonal-invertido.svg')
+        self.assertEqual(slug('avatar-cinza.svg'), 'avatar-cinza.svg')
+        self.assertEqual(slug('avatar-cinza.webp',(256,256)), 'avatar-quadrado-256x256-cinza.webp')
+        for ext in ('webp','gif'):
+            self.assertEqual(slug('vertical-inversa.'+ext,(512,424),True),
+                             'logotipo-vertical-512x424-original-invertido-animado.'+ext)
+            self.assertEqual(slug('simbolo-cinza-inversa.'+ext,(128,128),True),
+                             'logomarca-quadrado-128x128-cinza-invertido-animado.'+ext)
+
     def test_latest(self):
         def fixture(key, name, commit):
             files = assets(key, name, initial)
@@ -34,7 +45,7 @@ class Publication(unittest.TestCase):
             self.assertTrue((base/'v10/horizontal-cor.svg').samefile(base/'svg/compasso-cor.svg'))
             self.assertTrue((base/'v1/avatar-cor.png').samefile(base/'v10/avatar-cor.png'))
             self.assertTrue((base/'v10/kit.zip').samefile(base/'latest/kit.zip'))
-            self.assertIn('/compasso/v1/horizontal-cor.svg', (base/'v1/index.html').read_text('utf-8'))
+            self.assertIn('/compasso/v1/logotipo-horizontal-original.svg', (base/'v1/index.html').read_text('utf-8'))
             for key in brands:
                 index = json.loads((root/key/'versoes.json').read_text('utf-8'))
                 self.assertEqual(index['latest'], 'v10' if key=='compasso' else 'v1')
