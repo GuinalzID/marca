@@ -42,6 +42,12 @@ figcaption b{margin-right:auto}.sample img{max-width:85%;height:100%;width:100%;
 @media screen and (max-width:32rem){.avatars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dark{background:#102944}.version{margin-top:2rem}.actions{margin-top:1.25rem;row-gap:.35rem;font-size:.93rem}
 .primary{color:white;background:var(--blue);border-radius:.8rem;padding:.75rem 1rem}
+.editions{margin-top:2rem;padding:1rem 1.4rem;background:var(--paper);border:1px solid var(--line);border-radius:1.25rem;font-size:.9rem}
+.editions div{display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem}
+.editions b{margin-right:auto;font-size:1.05rem}
+.editions p{max-width:none;margin:.2rem 0}
+.editions>a{font-family:monospace;margin-right:1.5rem;overflow-wrap:anywhere;max-width:100%}
+@media screen and (max-width:32rem){.editions b{width:100%}.editions>a{margin:0;font-size:.8rem}}
 .chips{grid-template-columns:repeat(6,minmax(0,1fr));gap:.75rem;margin:1.5rem 0}
 .chips div{display:grid;gap:.2rem;font-size:.875rem}
 .chips i{height:5rem;border:1px solid var(--line);border-radius:.8rem;margin-bottom:.45rem}
@@ -52,7 +58,7 @@ footer.wrap{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0;fo
 @page{size:A4;margin:15mm}
 @media print{
  *{print-color-adjust:exact}body{background:white;font-size:11pt}.wrap{width:100%}
- header,footer.wrap,.actions,.other,figcaption a{display:none}
+ header,footer.wrap,.actions,.other,.editions,figcaption a{display:none}
  .intro{display:flex;flex-direction:column-reverse;align-items:stretch;gap:1.6rem;margin:0}
  .showcase{height:12rem;background:#edf4fa}.showcase img{max-width:24rem}
  h1{font-size:32pt}h2{font-size:20pt;margin:1.6rem 0 1rem}h3{font-size:12pt}
