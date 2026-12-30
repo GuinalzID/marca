@@ -20,11 +20,17 @@ for page in root.rglob('*.html'):
     Links().feed(page.read_text(encoding='utf-8'))
 for name in ['guinalz','guinalzid','compasso']:
     folder=root/name
-    archive,=folder.glob('*.zip')
+    archive,=folder.glob('*-Oficial.zip')
+    brand=archive.stem.removesuffix('-Oficial')
     with ZipFile(archive) as z:
         assert not z.testzip()
-        assert len([f for f in z.namelist() if '/svg/' in f])==15
-        assert len([f for f in z.namelist() if '/png/' in f])==15
+        html=(folder/'index.html').read_text(encoding='utf-8')
+        for ext in ['svg','png']:
+            assert len([f for f in z.namelist() if f'/{ext}/' in f])==20
+            for tone in ['cor','inversa','cinza','preta','branca']:
+                rel=f'{ext}/avatar-{tone}.{ext}'
+                assert f'href="{rel}"' in html, rel
+                assert f'{brand}/{rel}' in z.namelist(), rel
         assert any(f.endswith('/manual.pdf') for f in z.namelist())
         for f in z.namelist():
             assert z.read(f)==(folder / f.split('/',1)[1]).read_bytes()

@@ -65,18 +65,22 @@ for index,(key,(name,role,intro)) in enumerate(brands.items(),1):
     asset(src/'3d/vista.png','3d/vista.png')
     if not preview:
         asset(src/(name+'.pdf'),'manual.pdf')
+    def figure(base,label,tone):
+        stem=base+'-'+tone
+        for ext in ['png','svg']:
+            rel=ext+'/'+stem+'.'+ext
+            asset(src/rel,rel)
+        title=variants[tone]
+        caption=title if base=='avatar' else label
+        dark=' dark' if base!='avatar' and tone in ['inversa','branca'] else ''
+        return f"""<figure><div class="sample{dark}"><img alt="{name} · {label.lower()} · {title.lower()}" src="svg/{stem}.svg"></div>
+            <figcaption><b>{caption}</b><a download aria-label="Baixar {label} · versão {title.lower()} em SVG" href="svg/{stem}.svg">SVG</a><a download aria-label="Baixar {label} · versão {title.lower()} em PNG" href="png/{stem}.png">PNG</a></figcaption></figure>"""
     samples=''
     for tone,title in variants.items():
-        figures=''
-        for base,label in [('simbolo','Símbolo'),(key,'Horizontal'),('vertical' if compass else key+'-vertical','Vertical')]:
-            stem=base+'-'+tone
-            for ext in ['png','svg']:
-                rel=ext+'/'+stem+'.'+ext
-                asset(src/rel,rel)
-            dark=' dark' if tone in ['inversa','branca'] else ''
-            figures+=f"""<figure><div class="sample{dark}"><img alt="{name} · {label.lower()} · {title.lower()}" src="svg/{stem}.svg"></div>
-            <figcaption><b>{label}</b><a download aria-label="Baixar {label} {title} SVG" href="svg/{stem}.svg">SVG</a><a download aria-label="Baixar {label} {title} PNG" href="png/{stem}.png">PNG</a></figcaption></figure>"""
+        figures=''.join(figure(base,label,tone) for base,label in [
+            ('simbolo','Símbolo'),(key,'Horizontal'),('vertical' if compass else key+'-vertical','Vertical')])
         samples+=f'<section class="version"><h3>{title}</h3><div class="trio">{figures}</div></section>'
+    avatars=''.join(figure('avatar','Avatar',tone) for tone in ['cor','inversa','cinza','preta','branca'])
     palette={'Azul':'#1F67B0','Azul-noite':'#102944','Abóbora':'#FF7518','Céu':'#8DC7FF' if compass else '#73B8FF','Gelo':'#EDF5FE' if compass else '#EDF4FA'}
     if not compass:
         palette['Sol']='#FFCF40'
@@ -90,7 +94,7 @@ for index,(key,(name,role,intro)) in enumerate(brands.items(),1):
     guide=f"""<section class="guide"><div class="intro"><div>
     <p class="eyebrow">{role}　 /　 {'01' if compass else 'Vértice'}</p>
     <h1>{name}</h1><p>{intro}</p>
-    <div class="actions"><a class="primary" href="manual.pdf">Abrir manual PDF</a><a download href="{kit}">Baixar kit ZIP ↓</a><a href="#arquivos">Ver arquivos</a></div></div>
+    <div class="actions"><a class="primary" href="manual.pdf">Abrir manual PDF</a><a download href="{kit}">Baixar kit ZIP ↓</a><a href="#arquivos">Ver arquivos</a><a href="#avatares">Avatares</a></div></div>
     <div class="showcase"><img src="svg/{key}-cor.svg" alt="Assinatura oficial {name}"></div></div>
     <h2>Aplicação da marca</h2><div class="rules">
     <div><h3>Área livre</h3><p>Considere H a altura do símbolo. Deixe H/4 nos quatro lados, a partir do desenho. Preserve as proporções.</p></div>
@@ -100,6 +104,9 @@ for index,(key,(name,role,intro)) in enumerate(brands.items(),1):
     <p>{detail} Reserve o abóbora para destaques. Evite usá-lo em textos sobre branco.</p></section>
     <section id="arquivos"><h2>Logotipo e logomarca</h2><p>Use a colorida sobre branco e a inversa sobre azul-noite. Em uma tinta, escolha a preta ou a branca. A cinza admite retícula.</p>
     {samples}</section>
+    <section id="avatares"><h2>Avatares</h2>
+    <p>O PNG de 1024 × 1024 px tem fundo sólido e margem para recorte circular. As versões bitonais usam preto sobre branco ou branco sobre preto.</p>
+    <div class="avatars">{avatars}</div></section>
     <section class="other"><h2>Web e relevo</h2>
     <p>Os ícones incluem margem para telas pequenas. Mantenha as peças separadas sobre um suporte comum em aplicações físicas.</p>
     <div class="actions"><a download href="web/app.svg">Ícone SVG</a><a download href="web/app-1024.png">PNG 1024</a><a download href="web/favicon.ico">Favicon</a>

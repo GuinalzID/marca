@@ -19,8 +19,22 @@ O manual original permanece íntegro. Na comparação das propostas, vale a colu
 [Baixar o kit oficial da Vértice com o manual](Guinalz-Vertice-Oficial.zip)
 
 - Use [SVG em curvas](oficial/svg) para interfaces, diagramação e ampliação. Há assinaturas horizontais e verticais.
-- Use [PNG transparente](oficial/png) para imagens prontas, [GLB](oficial/3d) para relevo e [web](oficial/web) para atalhos, fonte e CSS. A fonte tem licença própria em [OFL](oficial/web/OFL.txt).
+- Use [PNG](oficial/png) para imagens prontas, [GLB](oficial/3d) para relevo e [web](oficial/web) para atalhos, fonte e CSS. A fonte tem licença própria em [OFL](oficial/web/OFL.txt).
 - Use `cor` sobre branco e `inversa` sobre azul-noite. Para uma tinta, escolha `preta` ou `branca`. A opção `cinza` admite retícula.
+
+## Avatares
+
+[Guinalz](https://marca.guinalz.com/guinalz/#avatares) · [GuinalzID](https://marca.guinalz.com/guinalzid/#avatares) · [Compasso](https://marca.guinalz.com/compasso/#avatares)
+
+Para fotos de perfil, use os arquivos `avatar-*` das pastas `svg` e `png` de cada kit. O símbolo fica centralizado no quadrado, com fundo sólido e margem para o recorte circular. O PNG mede 1024 × 1024 px. Guinalz e GuinalzID compartilham a Vértice.
+
+| Arquivo | Símbolo | Fundo |
+| --- | --- | --- |
+| `avatar-cor` | Azul e abóbora | Branco |
+| `avatar-inversa` | Branco e abóbora | Azul-noite |
+| `avatar-cinza` | Tons de cinza | Branco |
+| `avatar-preta` | Preto | Branco |
+| `avatar-branca` | Branco | Preto |
 
 ## Consumo nos projetos
 
